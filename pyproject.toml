@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nntrf"
+version = "1.0.6"
+authors = [
+  { name = "Jin Dou", email = "jindou.bci@gmail.com" },
+]
+# readme = "README.md"   # uncomment to use your README as the PyPI description
+requires-python = ">=3.8"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy",
+  "torch",
+  "mtrf",
+  "scipy",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+testing = [
+  "requests",
+  "pytest",
+  "flake8",
+]
+
+[project.urls]
+Homepage = "https://github.com/powerfulbean/nnTRF"
+
+# Folder(s) that make up the package; replaces setuptools.find_packages()
+[tool.hatch.build.targets.wheel]
+packages = ["nntrf"]

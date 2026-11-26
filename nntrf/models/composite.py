@@ -9,7 +9,7 @@ class MixedTRF(torch.nn.Module):
         feats_keys, #list of feat key for each trf in the trfs
     ):
         super().__init__()
-        self.trfs:torch.nn.Module = torch.nn.ModuleList([trf for trf in trfs])
+        self.trfs:torch.nn.ModuleList = torch.nn.ModuleList([trf for trf in trfs])
         self.feats_keys = feats_keys
         self.device = device
 
