@@ -136,13 +136,13 @@ class LTITRFGen(torch.nn.Module):
     def nWin(self):
         return self.weight.shape[2]
 
-    def forward(self,x):
+    def forward(self,x, addbias = False):
         # x: (nBatch, inDim, nSeq)
         assert x.ndim == 3
         kernelsTemp =  self.weight[None, ..., None] #(1, outDim, inDim, nWin, 1) 
         xTemp = x[:, None, :, None, :] #(nBatch, 1, inDim, 1, nSeq)
         TRFs = xTemp * kernelsTemp  #(nBatch, outDim, inDim, nWin, nSeq)
-        if self.ifAddBiasInForward:
+        if self.ifAddBiasInForward or addbias:
             TRFs = TRFs + self.bias[..., None, None, None] #(nBatch, outDim, inDim, nWin, nSeq)
         TRFs = TRFs.sum(2) #(nBatch, outDim, nWin, nSeq)
         return TRFs

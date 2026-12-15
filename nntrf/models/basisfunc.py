@@ -111,8 +111,8 @@ class GaussianBasisTRF(FuncBasisTRF):
         tmax_idx,
         nBasis,
         timeshiftLimit_idx = 0,
-        sigmaMin = 6.4,
-        sigmaMax = 6.4,
+        sigmaMin = None,
+        sigmaMax = None,
         ifSumInDim = False,
         device = 'cpu',
         mu = None,
@@ -121,6 +121,14 @@ class GaussianBasisTRF(FuncBasisTRF):
     ):
         super().__init__(inDim, outDim, tmin_idx, tmax_idx, timeshiftLimit_idx, device)
         nWin = self.nWin
+
+        if sigmaMin is None:
+            sigmaMin = 0.5 * (tmax_idx - tmin_idx) / (nBasis - 1)
+        
+        if sigmaMax is None:
+            sigmaMax = 0.5 * (tmax_idx - tmin_idx) / (nBasis - 1)
+                
+
         ### Fittable Parameters
         ## out projection init
         coefs = torch.ones((nBasis + 1, outDim, inDim), device = device, dtype = torch.float32)
