@@ -123,10 +123,10 @@ class GaussianBasisTRF(FuncBasisTRF):
         nWin = self.nWin
 
         if sigmaMin is None:
-            sigmaMin = 0.5 * (tmax_idx - tmin_idx) / (nBasis - 1)
+            sigmaMin = 0.8 * (tmax_idx - tmin_idx) / (nBasis - 1)
         
         if sigmaMax is None:
-            sigmaMax = 0.5 * (tmax_idx - tmin_idx) / (nBasis - 1)
+            sigmaMax = 0.8 * (tmax_idx - tmin_idx) / (nBasis - 1)
                 
 
         ### Fittable Parameters
